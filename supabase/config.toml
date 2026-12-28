@@ -1,0 +1,10 @@
+# Configuration lue par la CLI Supabase (supabase link / functions deploy).
+# Les deux fonctions contrôlent elles-mêmes qui les appelle (code de membre, session de l'admin principal) :
+# on désactive la vérification automatique du JWT pour qu'elles marchent aussi avec les nouvelles clés « publishable ».
+project_id = "asso"
+
+[functions.member-login]
+verify_jwt = false
+
+[functions.inviter-admin]
+verify_jwt = false

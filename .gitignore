@@ -1,0 +1,10 @@
+node_modules/
+supabase/tests/.pgdata/
+supabase/tests/.dernier-resultat.txt
+.env
+.env.*
+supabase/tests/.pgdata-local/
+supabase/tests/.seed.json
+dist/
+!.env.example
+.claude/
