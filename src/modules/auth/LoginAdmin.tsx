@@ -3,6 +3,7 @@ import { useState, type FormEvent } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { supabase } from '../../lib/supabase';
 import { t } from '../../i18n/fr';
+import { ChampMotDePasse } from './ChampMotDePasse';
 import { Coque } from './Coque';
 import { messageInscription, verifierInscription } from './inscription';
 import type { useSession } from './useSession';
@@ -60,13 +61,13 @@ export function LoginAdmin({ session }: { session: Etat }) {
         {!oubli && (
           <label className="flex flex-col gap-1 text-sm font-medium">
             {t.admin.motDePasse}
-            <input className="champ" type="password" autoComplete={creation ? 'new-password' : 'current-password'} required minLength={creation ? 8 : undefined} value={mdp} onChange={(e) => setMdp(e.target.value)} />
+            <ChampMotDePasse autoComplete={creation ? 'new-password' : 'current-password'} minLength={creation ? 8 : undefined} value={mdp} onChange={setMdp} />
           </label>
         )}
         {creation && (
           <label className="flex flex-col gap-1 text-sm font-medium">
             {t.admin.confirmerMdp}
-            <input className="champ" type="password" autoComplete="new-password" required value={mdp2} onChange={(e) => setMdp2(e.target.value)} />
+            <ChampMotDePasse autoComplete="new-password" value={mdp2} onChange={setMdp2} />
           </label>
         )}
         {erreur && <p role="alert" className="text-sm text-erreur">{erreur}</p>}
@@ -96,7 +97,7 @@ function NouveauMotDePasse({ onFin }: { onFin: () => void }) {
   return (
     <Coque entete={<h1 className="titre text-center text-2xl">{t.admin.nouveauMdp}</h1>}>
       <form onSubmit={enregistrer} className="carte flex flex-col gap-4">
-        <input className="champ" type="password" autoComplete="new-password" required minLength={8} value={mdp} onChange={(e) => setMdp(e.target.value)} />
+        <ChampMotDePasse autoComplete="new-password" minLength={8} value={mdp} onChange={setMdp} />
         {erreur && <p role="alert" className="text-sm text-erreur">{erreur}</p>}
         <button className="btn">{t.admin.enregistrer}</button>
       </form>
