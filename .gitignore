@@ -8,3 +8,4 @@ supabase/tests/.seed.json
 dist/
 !.env.example
 .claude/
+supabase/.temp/
