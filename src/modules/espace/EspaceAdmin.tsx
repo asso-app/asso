@@ -91,9 +91,12 @@ export function EspaceAdmin() {
         <div className="min-w-0 flex-1">
           <h1 className="titre text-xl leading-tight text-principale">{assoc.nom}</h1>
           {assoc.sous_titre && <p className="text-sm leading-snug text-doux">{assoc.sous_titre}</p>}
-          <p className="text-xs text-doux"><span className="capitalize">{date}</span>{role === 'bureau' ? ` · ${t.connecte.badgeBureau}` : ''}</p>
+          <p className="mt-0.5 text-[11px] italic leading-tight text-doux"><span className="first-letter:uppercase">{date}</span>{role === 'bureau' ? ` · ${t.connecte.badgeBureau}` : ''}</p>
         </div>
-        <button className="btn btn-doux shrink-0 px-3 text-sm" onClick={() => void deconnecter()}>{t.app.deconnexion}</button>
+        {/* Sur téléphone : simple icône, pour laisser toute la largeur au nom et au sous-titre */}
+        <button className="btn btn-doux shrink-0 gap-2 px-3 text-sm" aria-label={t.app.deconnexion} title={t.app.deconnexion} onClick={() => void deconnecter()}>
+          <Icone nom="deconnexion" taille={20} /><span className="hidden md:inline">{t.app.deconnexion}</span>
+        </button>
       </header>
       <nav aria-label="Sections" className="sticky top-0 z-10 hidden gap-2 overflow-x-auto bg-fond/95 px-4 py-2 backdrop-blur md:flex">
         {ecrans.map((e) => <NavLink key={e.to} to={e.to} end={e.fin} className={pastille}>{e.libelle}</NavLink>)}

@@ -87,8 +87,8 @@ function ListeMembres({ membres, resume, recharger, ecriture, caisses, onCaisses
   if (!membres) return <p className="text-doux">Chargement…</p>;
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex gap-2">
-        <input className="champ" type="search" placeholder="Rechercher une membre…" aria-label="Rechercher une membre" value={q} onChange={(e) => setQ(e.target.value)} />
+      <div className="flex flex-wrap gap-2">
+        <input className="champ min-w-0 basis-full sm:basis-0 sm:flex-1" type="search" placeholder="Rechercher une membre…" aria-label="Rechercher une membre" value={q} onChange={(e) => setQ(e.target.value)} />
         {ecriture && <button className="btn shrink-0" onClick={() => setEdition('nouvelle')}>+ Ajout direct</button>}
         <BoutonImport mode="membres" libelle="Importer (Excel / CSV)" onDone={() => void recharger()} />
       </div>
