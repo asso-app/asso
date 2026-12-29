@@ -22,6 +22,13 @@ export const fr = {
     enregistrer: 'Enregistrer',
     mdpCourt: '8 caractères minimum.',
     mdpChange: 'Mot de passe modifié.',
+    pasDeCompte: 'Pas encore de compte ? Créer mon compte',
+    creer: 'Créer mon compte',
+    titreCreer: 'Créer mon compte',
+    confirmerMdp: 'Répétez le mot de passe',
+    aideCreer: 'Pour gérer une association (trésorerie, membres, séances). Les membres, eux, entrent avec le lien et le code que vous leur donnez : pas de compte à créer.',
+    confirmationEnvoyee: 'Un e-mail de confirmation vient de partir. Ouvrez-le, cliquez sur le lien, puis revenez vous connecter ici. Pensez à regarder dans les courriers indésirables.',
+    dejaUnCompte: 'J’ai déjà un compte',
   },
   membre: {
     introNom: 'Qui êtes-vous ?',

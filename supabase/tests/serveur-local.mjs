@@ -249,6 +249,12 @@ http.createServer(async (req, res) => {
         return u ? envoyer(res, 200, await session(u.email)) : envoyer(res, 400, { error: 'invalid_grant' });
       }
     }
+    if (url.pathname === '/auth/v1/signup') {
+      const mail = String(json.email ?? '').trim().toLowerCase();
+      if ((await db.query('select 1 from auth.users where email=$1', [mail])).rowCount) return envoyer(res, 422, { code: 'user_already_exists', msg: 'User already registered' });
+      await db.query('insert into auth.users (email) values ($1)', [mail]);
+      return envoyer(res, 200, await session(mail)); // confirmation d'e-mail désactivée sur le faux serveur : session ouverte tout de suite
+    }
     if (url.pathname === '/auth/v1/logout') return envoyer(res, 204);
     if (url.pathname === '/auth/v1/recover') return envoyer(res, 200, {});
     if (url.pathname === '/auth/v1/user') { const c = claimsDe(req); return c ? envoyer(res, 200, { id: c.sub, email: c.email, aud: 'authenticated', role: 'authenticated' }) : envoyer(res, 401, {}); }
